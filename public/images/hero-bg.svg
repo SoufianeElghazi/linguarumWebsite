@@ -1,0 +1,74 @@
+<svg width="1800" height="1200" viewBox="0 0 1800 1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad" cx="72%" cy="32%" r="85%">
+      <stop offset="0%" stop-color="#16243b"/>
+      <stop offset="48%" stop-color="#0d1726"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lineGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d98c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a6751e" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="transparent"/>
+      <circle cx="1.5" cy="1.5" r="0.4" fill="#ffffff" opacity="0.025"/>
+    </pattern>
+  </defs>
+
+  <rect width="1800" height="1200" fill="url(#bgGrad)"/>
+  <rect width="1800" height="1200" fill="url(#grain)"/>
+
+  <circle cx="1300" cy="380" r="420" fill="url(#glowGold)"/>
+
+  <!-- Latitude / longitude lattice, abstracted -->
+  <g stroke="url(#lineGold)" stroke-width="1" fill="none" opacity="0.5">
+    <ellipse cx="1300" cy="380" rx="380" ry="380"/>
+    <ellipse cx="1300" cy="380" rx="380" ry="140"/>
+    <ellipse cx="1300" cy="380" rx="380" ry="260"/>
+    <ellipse cx="1300" cy="380" rx="260" ry="380"/>
+    <ellipse cx="1300" cy="380" rx="140" ry="380"/>
+    <line x1="920" y1="380" x2="1680" y2="380"/>
+    <line x1="1300" y1="0" x2="1300" y2="760"/>
+  </g>
+
+  <!-- Scattered node points (constellation of language) -->
+  <g fill="#f0d98c">
+    <circle cx="1040" cy="220" r="2.5" opacity="0.7"/>
+    <circle cx="1180" cy="140" r="1.8" opacity="0.5"/>
+    <circle cx="1460" cy="180" r="2.2" opacity="0.6"/>
+    <circle cx="1560" cy="340" r="1.6" opacity="0.45"/>
+    <circle cx="1500" cy="540" r="2" opacity="0.55"/>
+    <circle cx="1300" cy="620" r="1.8" opacity="0.5"/>
+    <circle cx="1080" cy="520" r="2.4" opacity="0.65"/>
+    <circle cx="990" cy="380" r="1.6" opacity="0.45"/>
+    <circle cx="1620" cy="460" r="1.4" opacity="0.4"/>
+    <circle cx="1220" cy="460" r="1.4" opacity="0.4"/>
+  </g>
+
+  <!-- Connecting lines between a few nodes, like a route map -->
+  <g stroke="#d4af37" stroke-width="0.7" opacity="0.3">
+    <line x1="1040" y1="220" x2="1180" y2="140"/>
+    <line x1="1180" y1="140" x2="1460" y2="180"/>
+    <line x1="1460" y1="180" x2="1560" y2="340"/>
+    <line x1="1560" y1="340" x2="1500" y2="540"/>
+    <line x1="1500" y1="540" x2="1300" y2="620"/>
+    <line x1="1300" y1="620" x2="1080" y2="520"/>
+    <line x1="1080" y1="520" x2="990" y2="380"/>
+    <line x1="990" y1="380" x2="1040" y2="220"/>
+  </g>
+
+  <!-- Faint oversized manuscript glyphs in the lower-left, bleeding off edge -->
+  <g fill="#d4af37" opacity="0.05" font-family="Georgia, serif" font-weight="600">
+    <text x="-40" y="980" font-size="520">A</text>
+  </g>
+  <g fill="#d4af37" opacity="0.045" font-family="Georgia, serif" font-weight="600">
+    <text x="120" y="1180" font-size="360">文</text>
+  </g>
+
+  <!-- soft vignette toward edges -->
+  <rect width="1800" height="1200" fill="#070b14" opacity="0.18"/>
+</svg>

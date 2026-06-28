@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ DESIGN TOKENS ============ */
+:root {
+  --ink: #0B1220;
+  --parchment: #FAF7F0;
+  --parchment-deep: #F0EAD9;
+  --signal-red: #C8102E;
+  --signal-red-deep: #A30D24;
+  --gold: #D4AF37;
+  --cobalt: #1E3A5F;
+  --cobalt-light: #2D5180;
+  --slate: #6B7280;
+  --slate-light: #9CA3AF;
+
+  --bg: var(--parchment);
+  --bg-elevated: #ffffff;
+  --bg-sunken: var(--parchment-deep);
+  --text-primary: var(--ink);
+  --text-secondary: var(--slate);
+  --border: rgba(11, 18, 32, 0.1);
+  --border-strong: rgba(11, 18, 32, 0.18);
+  --accent: var(--signal-red);
+  --accent-deep: var(--signal-red-deep);
+  --seal: var(--gold);
+  --shadow-color: rgba(11, 18, 32, 0.12);
+
+  --font-display: 'Fraunces', 'Noto Naskh Arabic', serif;
+  --font-body: 'Inter', 'Noto Sans Arabic', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  --bg: var(--ink);
+  --bg-elevated: #131D30;
+  --bg-sunken: #060A12;
+  --text-primary: #F4F1E8;
+  --text-secondary: #9BA3B0;
+  --border: rgba(244, 241, 232, 0.1);
+  --border-strong: rgba(244, 241, 232, 0.18);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* ============ BASE ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir='rtl'] body { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] h4 {
+  font-family: 'Noto Naskh Arabic', 'Fraunces', serif;
+}
+
+/* ============ EYEBROW ============ */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[dir='rtl'] .eyebrow { letter-spacing: 0; }
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+
+[dir='rtl'] .eyebrow::before { order: 2; }
+
+/* ============ STAMP ============ */
+.stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-ring { stroke: currentColor; fill: none; stroke-width: 1.2; }
+
+.divider-stamped {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 4rem 0;
+  color: var(--border-strong);
+}
+
+.divider-stamped::before,
+.divider-stamped::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider-stamped .stamp-mark {
+  width: 28px; height: 28px;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ============ STARS CANVAS ============ */
+#star-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============ THREE.JS CANVAS ============ */
+#threejs-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============ HOVER EFFECTS ============ */
+.hover-lift {
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -16px var(--shadow-color);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 32px -8px var(--accent-deep);
+}
+
+/* ============ NAV LINK UNDERLINE ============ */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+  transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--accent);
+  transition: width 0.3s var(--ease);
+}
+
+.nav-link:hover { opacity: 1; }
+.nav-link:hover::after { width: 100%; }
+
+/* ============ TRUST STRIP SCROLL ============ */
+@keyframes trust-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.trust-track {
+  display: flex;
+  width: max-content;
+  animation: trust-scroll 28s linear infinite;
+}
+
+.trust-track:hover { animation-play-state: paused; }
+
+/* ============ FALLING STAR ANIM (CSS fallback) ============ */
+@keyframes star-fall {
+  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 110vh) scale(0.4); }
+}
+
+/* ============ TOOLTIP / BADGE PULSE ============ */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.4); }
+  70%  { box-shadow: 0 0 0 12px rgba(200, 16, 46, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0); }
+}
+
+.pulse { animation: pulse-ring 2.4s ease infinite; }
+
+/* ============ INSTRUCTOR CARD ============ */
+.instructor-img-wrap {
+  width: 100%; height: 100%;
+  transition: transform 0.6s var(--ease);
+}
+
+.instructor-card:hover .instructor-img-wrap {
+  transform: scale(1.06) rotateX(2deg);
+}
+
+.course-card:hover .course-card-watermark {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* ============ COURSE CARD STAMP ============ */
+.course-card-stamp {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  width: 56px; height: 56px;
+  color: var(--seal);
+  opacity: 0;
+  transform: scale(0.7) rotate(-12deg);
+  transition: all 0.45s var(--ease);
+  pointer-events: none;
+}
+
+[dir='rtl'] .course-card-stamp { right: auto; left: 1.5rem; }
+
+.course-card:hover .course-card-stamp {
+  opacity: 0.9;
+  transform: scale(1) rotate(0deg);
+}
+
+/* ============ MOBILE NAV ============ */
+@media (max-width: 860px) {
+  .nav-links-mobile {
+    position: fixed;
+    top: 76px; left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 1.5rem 2rem;
+    gap: 1.25rem;
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
+    font-size: 1.1rem;
+  }
+  .nav-links-mobile.open { transform: translateY(0); opacity: 1; }
+}

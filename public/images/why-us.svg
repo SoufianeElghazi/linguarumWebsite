@@ -1,0 +1,48 @@
+<svg width="1000" height="1250" viewBox="0 0 1000 1250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="whyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16243b"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </linearGradient>
+    <linearGradient id="whyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d98c"/>
+      <stop offset="100%" stop-color="#a6751e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#whyBg)"/>
+
+  <!-- abstract lectern / open-book silhouette -->
+  <g opacity="0.9">
+    <path d="M210 760 L500 660 L790 760 L790 800 L500 700 L210 800 Z" fill="url(#whyGold)" opacity="0.85"/>
+    <path d="M500 660 L500 700" stroke="#0b1220" stroke-width="3" opacity="0.4"/>
+    <!-- pages as fanning lines -->
+    <g stroke="url(#whyGold)" stroke-width="1.2" opacity="0.45">
+      <line x1="240" y1="775" x2="495" y2="690"/>
+      <line x1="280" y1="782" x2="495" y2="694"/>
+      <line x1="320" y1="789" x2="495" y2="698"/>
+      <line x1="760" y1="775" x2="505" y2="690"/>
+      <line x1="720" y1="782" x2="505" y2="694"/>
+      <line x1="680" y1="789" x2="505" y2="698"/>
+    </g>
+  </g>
+
+  <!-- ascending glyph column, like words rising off the page -->
+  <g fill="url(#whyGold)" font-family="Georgia, serif" font-weight="500" opacity="0.9">
+    <text x="465" y="560" font-size="58" opacity="0.85">A</text>
+    <text x="395" y="470" font-size="42" opacity="0.6">文</text>
+    <text x="560" y="430" font-size="38" opacity="0.55">أ</text>
+    <text x="470" y="340" font-size="34" opacity="0.4">α</text>
+    <text x="380" y="260" font-size="28" opacity="0.3">я</text>
+    <text x="550" y="220" font-size="24" opacity="0.22">ß</text>
+  </g>
+
+  <!-- faint concentric arcs suggesting a lecture / podium spotlight -->
+  <g stroke="url(#whyGold)" stroke-width="1" fill="none" opacity="0.18">
+    <ellipse cx="500" cy="730" rx="420" ry="90"/>
+    <ellipse cx="500" cy="730" rx="320" ry="68"/>
+    <ellipse cx="500" cy="730" rx="220" ry="46"/>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1000" height="1250" fill="#070b14" opacity="0.12"/>
+</svg>
